@@ -87,3 +87,43 @@ logloss de test apenas menor. No cambiamos la selección mirando test.
 A umbral 0,5 los tres modelos tienen aproximadamente 95% de accuracy y recall
 cero. El notebook muestra el cambio al elegir umbrales con validación y analiza
 la sobreestimación del CTR para anuncios nuevos en la muestra.
+
+## 03 · Embeddings for text, computer vision, and multimodal models
+
+[Notebook de la Clase 4](notebooks/03_embeddings_text_vision_multimodal.ipynb).
+Usa geometría, ResNet-18, GTE-small y CLIP para explorar representaciones
+preentrenadas. Cierra con una tabla de features para pCTR a partir de posts
+ficticios de Reddit. Se puede ejecutar por separado, sin los CSV de Taobao.
+
+Estos comandos se ejecutan desde la raíz del repositorio con Python 3.12.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-embeddings.txt
+python scripts/run_notebook.py 03_embeddings_text_vision_multimodal.ipynb
+```
+
+La ejecución por defecto usa las fotos, los mapas de activación y los
+embeddings reales incluidos. Después de instalar las dependencias no requiere
+conexión ni descargas de pesos.
+[Créditos y licencias de las imágenes](notebooks/embeddings_assets/images/ATTRIBUTION.md).
+
+### Inferencia opcional en CPU
+
+Para codificar ejemplos nuevos, instalar PyTorch, torchvision y Transformers.
+Los comandos eligen paquetes de CPU en Linux. En macOS, instalar las mismas
+versiones de torch y torchvision desde PyPI omitiendo la opción `--index-url`.
+
+```bash
+python -m pip install --index-url https://download.pytorch.org/whl/cpu \
+  torch==2.7.1 torchvision==0.22.1
+python -m pip install transformers==4.56.2
+CLASS4_LIVE_MODELS=1 python scripts/run_notebook.py 03_embeddings_text_vision_multimodal.ipynb
+```
+
+La primera ejecución con inferencia descarga unos 720 MB de pesos
+preentrenados (47 MB de ResNet-18, 67 MB de GTE-small y 605 MB de CLIP ViT-B/32).
+Para trabajar de forma interactiva, abrir el notebook con el kernel del
+entorno de Python 3.12. Definir `CLASS4_LIVE_MODELS=1` antes de iniciar el
+kernel si se quieren ejecutar los modelos.
