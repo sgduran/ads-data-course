@@ -127,3 +127,25 @@ preentrenados (47 MB de ResNet-18, 67 MB de GTE-small y 605 MB de CLIP ViT-B/32)
 Para trabajar de forma interactiva, abrir el notebook con el kernel del
 entorno de Python 3.12. Definir `CLASS4_LIVE_MODELS=1` antes de iniciar el
 kernel si se quieren ejecutar los modelos.
+
+## 04 · TP integrador de pCTR
+
+El [notebook del TP](notebooks/04_tp_integrador_pctr.ipynb) propone comparar
+features con un baseline de pCTR, evaluar los modelos con cortes temporales
+y justificar qué señales usar en producción.
+
+1. Descargar `taobao-tp-v1.parquet` desde [TP integrador de pCTR v1](https://github.com/sgduran/ads-data-course/releases/tag/tp-v1) y guardarlo en `notebooks/`, junto al notebook.
+2. Instalar las dependencias con Python 3.12 y ejecutar desde la raíz del repo.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-tp.txt
+OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 python scripts/run_notebook.py 04_tp_integrador_pctr.ipynb
+```
+
+Para trabajar de forma interactiva, abrir el notebook con el kernel de ese
+entorno y usar `notebooks/` como directorio de trabajo.
+
+Datos adaptados de [Ad Display/Click Data on Taobao.com](https://tianchi.aliyun.com/dataset/56)
+de Alibaba/Tianchi, distribuidos bajo [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
