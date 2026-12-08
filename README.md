@@ -130,7 +130,7 @@ kernel si se quieren ejecutar los modelos.
 
 ## 04 · TP integrador de pCTR
 
-El [notebook del TP](notebooks/04_tp_integrador_pctr.ipynb) propone comparar
+El [notebook del TP](notebooks/tp_integrador_pctr.ipynb) propone comparar
 features con un baseline de pCTR, evaluar los modelos con cortes temporales
 y justificar qué señales usar en producción.
 
@@ -141,7 +141,7 @@ y justificar qué señales usar en producción.
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-tp.txt
-OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 python scripts/run_notebook.py 04_tp_integrador_pctr.ipynb
+OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 python scripts/run_notebook.py tp_integrador_pctr.ipynb
 ```
 
 Para trabajar de forma interactiva, abrir el notebook con el kernel de ese
