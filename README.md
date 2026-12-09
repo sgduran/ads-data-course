@@ -23,13 +23,13 @@ señales usarías para predecir la probabilidad de clic.
    En Windows (PowerShell), reemplazá la línea de activación (la segunda línea)
    por `.\.venv\Scripts\Activate.ps1`.
 
-4. **Empezá el TP.** Abrí el notebook en Jupyter o VS Code con el kernel
+4. **Empezá el TP desde el notebook.** Abrí el notebook en Jupyter o VS Code con el kernel
    de `.venv` y usá
    `notebooks/` como directorio de trabajo. Corré las secciones 1 a 3 y
    empezá a escribir código en la sección 4. La consigna completa está al
    principio del notebook.
-5. **Prepará la entrega.** Entregá el notebook ejecutado, con tu código y las
-   salidas guardadas. Escribí tus conclusiones en la sección 5 o adjuntalas
+5. **Para la entrega.** Entregar el notebook ejecutado, con el código y las
+   salidas guardadas. Escribir las conclusiones en la sección 5 o adjuntarlas
    en un PDF o Word opcional referenciado desde esa sección.
 
 <details>
