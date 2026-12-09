@@ -1,50 +1,106 @@
 # ads-data-course
 
-Exploración de impresiones y clics de anuncios de Taobao (mayo de 2017).
+Notebooks de clase y trabajo práctico integrador de Machine Learning en Ads (UBA).
 
-## Preparación
+## Trabajo práctico integrador de pCTR
 
-Python 3.12. Ejecutar desde la raíz del repositorio:
+Explorá features, compará modelos con cortes temporales y justificá qué
+señales usarías para predecir la probabilidad de clic.
+
+1. **Conseguí los archivos.** Cloná el repo o [descargá y descomprimí el ZIP de main](https://github.com/sgduran/ads-data-course/archive/refs/heads/main.zip).
+   Bajá [`taobao-tp-v1.parquet`](https://github.com/sgduran/ads-data-course/releases/download/tp-v1/taobao-tp-v1.parquet)
+   (42,59 MB) y guardalo en `notebooks/`, al lado del
+   [notebook del TP](notebooks/tp_integrador_pctr.ipynb).
+2. **Prepará el entorno.** Abrí una terminal en la carpeta del repo que contiene
+   `requirements-tp.txt`. Con Python 3.12, ejecutá estos comandos en macOS o Linux.
+
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate
+   python -m pip install -r requirements-tp.txt
+   ```
+
+   En Windows (PowerShell), reemplazá la línea de activación por `.\.venv\Scripts\Activate.ps1`.
+
+3. **Empezá el TP.** Abrí el notebook en Jupyter o VS Code con el kernel
+   de `.venv` y usá
+   `notebooks/` como directorio de trabajo. Corré las secciones 1 a 3 y
+   empezá a escribir código en la sección 4. La consigna completa está al
+   principio del notebook.
+4. **Prepará la entrega.** Entregá el notebook ejecutado, con tu código y las
+   salidas guardadas. Escribí tus conclusiones en la sección 5 o adjuntalas
+   en un PDF o Word opcional referenciado desde esa sección.
+
+<details>
+<summary>Comprobación opcional del baseline desde la terminal</summary>
+
+Con el entorno activado y el Parquet en `notebooks/`, ejecutá desde la raíz del repo.
+
+```bash
+python scripts/run_notebook.py tp_integrador_pctr.ipynb
+```
+
+</details>
+
+Datos adaptados de [Ad Display/Click Data on Taobao.com](https://tianchi.aliyun.com/dataset/56)
+de Alibaba/Tianchi, distribuidos bajo [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+## Material de clases
+
+- [01 · Exploración de impresiones y clics de Taobao](notebooks/01_explore_taobao_ads.ipynb)
+- [02 · Training and evaluating pCTR](notebooks/02_train_pctr_taobao.ipynb)
+- [03 · Embeddings for text, computer vision, and multimodal models](notebooks/03_embeddings_text_vision_multimodal.ipynb)
+
+### Preparación de los notebooks 01 y 02
+
+Con Python 3.12, ejecutá desde la raíz del repo.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python download_data.py
-python scripts/run_notebook.py
 ```
 
 La descarga requiere acceso HTTPS a `huggingface.co` y a sus destinos de
 archivos bajo `*.hf.co`. No requiere una cuenta de Hugging Face.
 El script comprueba los SHA-256 de los tres CSV y reutiliza archivos válidos.
 Los datos ocupan aproximadamente 1,1 GB y están excluidos de Git.
-El notebook completo requiere alrededor de 6 GB de memoria libre.
 
-El notebook está en `notebooks/01_explore_taobao_ads.ipynb`; su directorio de
-trabajo debe ser `notebooks/`. El ejecutor configura esa ruta, ejecuta todas
-las celdas y solo reemplaza las salidas guardadas si la ejecución termina bien.
+#### Datos
+
+[Ad Display/Click Data on Taobao.com](https://tianchi.aliyun.com/dataset/56),
+Alibaba/Tianchi. Los datos están licenciados bajo CC BY-NC-SA 4.0.
+La descarga usa una revisión fija de una copia pública en Hugging Face.
+Los detalles figuran en [`download_data.py`](download_data.py).
+
+### 01 · Exploración de impresiones y clics de Taobao
+
+Con el entorno activado y los CSV descargados, ejecutá desde la raíz del repo.
+
+```bash
+python scripts/run_notebook.py 01_explore_taobao_ads.ipynb
+```
+
+El notebook completo requiere alrededor de 6 GB de memoria libre. Para
+abrirlo de forma interactiva, usá `notebooks/` como directorio de trabajo.
+El ejecutor configura esa ruta automáticamente y guarda las salidas al
+completar todas las celdas.
+
 Validado en el entorno en la nube el 25 de octubre de 2026: los tres CSV
 pasaron la comprobación SHA-256 y las 30 celdas se ejecutaron con el conjunto
 completo. El notebook contiene las salidas de esa ejecución (26.557.961
 impresiones, 1.366.056 clics; CTR del 5,14%).
 
-## Datos
-
-“Ad Display/Click Data on Taobao.com”, Alibaba / Tianchi:
-https://tianchi.aliyun.com/dataset/56
-
-Licencia de los datos: CC BY-NC-SA 4.0. La descarga usa una revisión fija de
-una copia pública en Hugging Face; véase `download_data.py`.
-
-## 02 · Training and evaluating pCTR
+### 02 · Training and evaluating pCTR
 
 [`notebooks/02_train_pctr_taobao.ipynb`](notebooks/02_train_pctr_taobao.ipynb)
 continúa la exploración con una clasificación binaria de clics. Reutiliza los
 CSV y la limpieza de nombres/joins; no necesita ejecutar el notebook 01.
 
+Con el entorno activado y los CSV descargados, ejecutá desde la raíz del repo.
+
 ```bash
-source .venv/bin/activate
-python -m pip install -r requirements.txt
 OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 python scripts/run_notebook.py 02_train_pctr_taobao.ipynb
 ```
 
@@ -69,7 +125,7 @@ features. Los metadatos de usuario/anuncio carecen de fecha de vigencia:
 se explicita el supuesto de disponibilidad previa, sin afirmar que el dataset
 permita demostrarlo. Los resultados son predictivos y no causales.
 
-### Resultado guardado del notebook 02
+#### Resultado guardado del notebook 02
 
 Ejecución con la muestra del 5%: 1.327.227 impresiones; 831.179 para train,
 330.705 para validación y 165.343 para test. La tabla unida ocupa unos 81 MB y
@@ -88,7 +144,7 @@ A umbral 0,5 los tres modelos tienen aproximadamente 95% de accuracy y recall
 cero. El notebook muestra el cambio al elegir umbrales con validación y analiza
 la sobreestimación del CTR para anuncios nuevos en la muestra.
 
-## 03 · Embeddings for text, computer vision, and multimodal models
+### 03 · Embeddings for text, computer vision, and multimodal models
 
 [Notebook de la Clase 4](notebooks/03_embeddings_text_vision_multimodal.ipynb).
 Usa geometría, ResNet-18, GTE-small y CLIP para explorar representaciones
@@ -109,7 +165,7 @@ embeddings reales incluidos. Después de instalar las dependencias no requiere
 conexión ni descargas de pesos.
 [Créditos y licencias de las imágenes](notebooks/embeddings_assets/images/ATTRIBUTION.md).
 
-### Inferencia opcional en CPU
+#### Inferencia opcional en CPU
 
 Para codificar ejemplos nuevos, instalar PyTorch, torchvision y Transformers.
 Los comandos eligen paquetes de CPU en Linux. En macOS, instalar las mismas
@@ -127,25 +183,3 @@ preentrenados (47 MB de ResNet-18, 67 MB de GTE-small y 605 MB de CLIP ViT-B/32)
 Para trabajar de forma interactiva, abrir el notebook con el kernel del
 entorno de Python 3.12. Definir `CLASS4_LIVE_MODELS=1` antes de iniciar el
 kernel si se quieren ejecutar los modelos.
-
-## 04 · TP integrador de pCTR
-
-El [notebook del TP](notebooks/tp_integrador_pctr.ipynb) propone comparar
-features con un baseline de pCTR, evaluar los modelos con cortes temporales
-y justificar qué señales usar en producción.
-
-1. Descargar `taobao-tp-v1.parquet` desde [TP integrador de pCTR v1](https://github.com/sgduran/ads-data-course/releases/tag/tp-v1) y guardarlo en `notebooks/`, junto al notebook.
-2. Instalar las dependencias con Python 3.12 y ejecutar desde la raíz del repo.
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-tp.txt
-OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 python scripts/run_notebook.py tp_integrador_pctr.ipynb
-```
-
-Para trabajar de forma interactiva, abrir el notebook con el kernel de ese
-entorno y usar `notebooks/` como directorio de trabajo.
-
-Datos adaptados de [Ad Display/Click Data on Taobao.com](https://tianchi.aliyun.com/dataset/56)
-de Alibaba/Tianchi, distribuidos bajo [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
