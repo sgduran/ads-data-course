@@ -4,15 +4,15 @@ Notebooks de clase y trabajo práctico integrador de Machine Learning en Ads (UB
 
 ## Trabajo práctico integrador de pCTR
 
-Explorá features, compará modelos con cortes temporales y justificá qué
-señales usarías para predecir la probabilidad de clic.
+Explorar features, comparar modelos con cortes temporales y justificar qué
+señales usar para predecir la probabilidad de clic.
 
-1. **Conseguí los archivos.** Cloná el repo o [descargá y descomprimí el ZIP de main](https://github.com/sgduran/ads-data-course/archive/refs/heads/main.zip).
-   Bajá [`taobao-tp-v1.parquet`](https://github.com/sgduran/ads-data-course/releases/download/tp-v1/taobao-tp-v1.parquet)
-   (42,59 MB) y guardalo en `notebooks/`, al lado del
+1. **Conseguir los archivos.** Clonar el repo o [descargar y descomprimir el ZIP de main](https://github.com/sgduran/ads-data-course/archive/refs/heads/main.zip).
+   Descargar [`taobao-tp-v1.parquet`](https://github.com/sgduran/ads-data-course/releases/download/tp-v1/taobao-tp-v1.parquet)
+   (42,59 MB) y guardarlo en `notebooks/`, al lado del
    [notebook del TP](notebooks/tp_integrador_pctr.ipynb).
-2. **Prepará el entorno.** Abrí una terminal en la carpeta del repo que contiene
-   `requirements-tp.txt`. Con Python 3.12, ejecutá estos comandos en macOS o Linux.
+2. **Preparar el entorno.** Abrir una terminal en la carpeta del repo que contiene
+   `requirements-tp.txt`. Con Python 3.12, ejecutar estos comandos en macOS o Linux.
 
    ```bash
    python -m venv .venv
@@ -20,14 +20,13 @@ señales usarías para predecir la probabilidad de clic.
    python -m pip install -r requirements-tp.txt
    ```
 
-   En Windows (PowerShell), reemplazá la línea de activación (la segunda línea)
+   En Windows (PowerShell), reemplazar la línea de activación (la segunda línea)
    por `.\.venv\Scripts\Activate.ps1`.
 
-4. **Empezá el TP desde el notebook.** Abrí el notebook en Jupyter o VS Code con el kernel
-   de `.venv` y usá
-   `notebooks/` como directorio de trabajo. Corré las secciones 1 a 3 y
-   empezá a escribir código en la sección 4. La consigna completa está al
-   principio del notebook.
+4. **Empezar el TP desde el notebook.** Abrir el notebook en Jupyter o VS Code
+   con el kernel de `.venv` y usar `notebooks/` como directorio de trabajo.
+   Ejecutar las secciones 1 a 3 y empezar a escribir código en la sección 4.
+   La consigna completa está al principio del notebook.
 5. **Para la entrega.** Entregar el notebook ejecutado, con el código y las
    salidas guardadas. Escribir las conclusiones en la sección 5 o adjuntarlas
    en un PDF o Word opcional referenciado desde esa sección.
@@ -35,7 +34,7 @@ señales usarías para predecir la probabilidad de clic.
 <details>
 <summary>Comprobación opcional del baseline desde la terminal</summary>
 
-Con el entorno activado y el Parquet en `notebooks/`, ejecutá desde la raíz del repo.
+Con el entorno activado y el Parquet en `notebooks/`, ejecutar desde la raíz del repo.
 
 ```bash
 python scripts/run_notebook.py tp_integrador_pctr.ipynb
@@ -54,7 +53,7 @@ de Alibaba/Tianchi, distribuidos bajo [CC BY-NC-SA 4.0](https://creativecommons.
 
 ### Preparación de los notebooks 01 y 02
 
-Con Python 3.12, ejecutá desde la raíz del repo.
+Con Python 3.12, ejecutar desde la raíz del repo.
 
 ```bash
 python -m venv .venv
@@ -77,14 +76,14 @@ Los detalles figuran en [`download_data.py`](download_data.py).
 
 ### 01 · Exploración de impresiones y clics de Taobao
 
-Con el entorno activado y los CSV descargados, ejecutá desde la raíz del repo.
+Con el entorno activado y los CSV descargados, ejecutar desde la raíz del repo.
 
 ```bash
 python scripts/run_notebook.py 01_explore_taobao_ads.ipynb
 ```
 
 El notebook completo requiere alrededor de 6 GB de memoria libre. Para
-abrirlo de forma interactiva, usá `notebooks/` como directorio de trabajo.
+abrirlo de forma interactiva, usar `notebooks/` como directorio de trabajo.
 El ejecutor configura esa ruta automáticamente y guarda las salidas al
 completar todas las celdas.
 
@@ -99,7 +98,7 @@ impresiones, 1.366.056 clics; CTR del 5,14%).
 continúa la exploración con una clasificación binaria de clics. Reutiliza los
 CSV y la limpieza de nombres/joins; no necesita ejecutar el notebook 01.
 
-Con el entorno activado y los CSV descargados, ejecutá desde la raíz del repo.
+Con el entorno activado y los CSV descargados, ejecutar desde la raíz del repo.
 
 ```bash
 OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 python scripts/run_notebook.py 02_train_pctr_taobao.ipynb
@@ -140,7 +139,7 @@ el proceso también necesita memoria para lectura, copias y modelos.
 | LightGBM | 0,54721 | 0,05860 | 0,19787 |
 
 LightGBM fue seleccionado por validación, aunque la logística obtiene una
-logloss de test apenas menor. No cambiamos la selección mirando test.
+logloss de test apenas menor. La selección quedó fijada antes de evaluar en test.
 A umbral 0,5 los tres modelos tienen aproximadamente 95% de accuracy y recall
 cero. El notebook muestra el cambio al elegir umbrales con validación y analiza
 la sobreestimación del CTR para anuncios nuevos en la muestra.
